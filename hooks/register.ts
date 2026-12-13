@@ -89,7 +89,8 @@ function memoryIdFrom(text: string | undefined): string | undefined {
 function resumeMessage(p: Handoff): string {
   return (
     `Resume Mnemopi handoff ${p.id} in bank ${p.bank}. Fetch it with mnemopi_get, ` +
-    `check the checkout and branch it names, then build the plan it names with ml:executing-plans.`
+    `check the checkout and branch it names, then build the plan it names: ` +
+    `through swarm when it has multiple tasks, with ml:executing-plans otherwise (per CLAUDE.md).`
   )
 }
 

@@ -33,7 +33,7 @@ planning session                         fresh session (after the mod's /clear)
 
 **The trigger.** The mod arms on a successful main-loop call to `mcp__mnemopi__mnemopi_remember` whose `metadata` has `kind: "handoff"` and `next: "build"` (we keep handoffs as Mnemopi memory records, through its MCP server). To use a different handoff store, change the `tool.call` matcher and the `memoryIdFrom` / `resumeMessage` helpers in `hooks/register.ts`; everything after "armed" is store-agnostic.
 
-**The resume prompt** names our plan-execution skill, `ml:executing-plans` (from a private plugin). Edit `resumeMessage` in `hooks/register.ts` to name your own skill, or to say "build the plan it names" with none.
+**The resume prompt** delegates to `swarm` for multi-task plans and `ml:executing-plans` otherwise (per `CLAUDE.md`). Edit `resumeMessage` in `hooks/register.ts` to name your own workflow, or to say "build the plan it names" with none.
 
 **Doing it by hand.** `/build [model]` runs the same launch while a handoff is armed: after a cancel, after a launch that failed, or to pick a model other than Sonnet. A handoff whose save failed is not armed; save it again.
 

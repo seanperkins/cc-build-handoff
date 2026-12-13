@@ -140,6 +140,7 @@ test('when the planning turn ends it clears (no /model), and the fresh session b
   const opening = await started(w)
   expect(opening).toContain('abc123')
   expect(opening).toContain('proj-bank')
+  expect(opening).toContain('swarm')
   expect(opening).toContain('ml:executing-plans')
   expect(await step($, w)).toBe('sonnet')
   expect(await step($, w, 'sub1')).toBe('claude-opus-5-5') // subagents keep theirs
